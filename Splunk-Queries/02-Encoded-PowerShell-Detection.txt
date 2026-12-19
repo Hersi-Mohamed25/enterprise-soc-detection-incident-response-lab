@@ -1,0 +1,4 @@
+index=main EventCode=1
+| search CommandLine="*EncodedCommand*"
+| table _time host User Image ParentImage CommandLine
+| sort -_time

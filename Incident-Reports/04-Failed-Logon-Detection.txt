@@ -1,0 +1,45 @@
+Investigation 4: Failed Logon Detection
+
+Objective
+
+Identify repeated failed Windows authentication attempts using Security Event ID 4625 and determine whether the activity warrants further investigation.
+
+Detection
+
+Queried Splunk for Windows Security Event ID 4625 events within the last 60 minutes. Extracted the target username, logon type, and source network address from the raw event data.
+
+Findings
+
+Host: surface-studio
+
+Target username: InvalidSOCUser
+
+Failed attempts: 5
+
+Logon type: 3 (Network)
+
+Source address: ::1 (IPv6 loopback)
+
+Failure reason: Unknown username or incorrect password
+
+Sub-status: 0xC0000064 (Unknown username)
+
+Analysis
+
+Five failed network logon attempts were generated against an invalid username. The source address was ::1, indicating the activity originated locally on the monitored endpoint.
+
+Repeated authentication failures can resemble brute-force behavior and warrant investigation. However, these events were intentionally generated as part of an authorized lab exercise. They do not establish an actual brute-force attack or external compromise.
+
+MITRE ATT&CK Mapping
+
+T1110 – Brute Force: Related detection behavior; repeated failed authentication attempts. This is a behavioral mapping, not confirmation of an attack.
+
+Conclusion
+
+Splunk successfully ingested and analyzed Windows Security Event ID 4625 events. The search identified five controlled failed logon attempts and extracted the relevant account, logon type, and source address details. The activity was classified as benign, authorized lab testing.
+
+Evidence
+
+Splunk search results: 04-Failed-Logon-Detection.png
+
+Detection query: 04-Failed-Logon-Detection.txt in the Splunk-Queries folder

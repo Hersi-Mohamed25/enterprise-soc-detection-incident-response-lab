@@ -1,0 +1,3 @@
+index=main earliest=-24h EventCode=3
+| table _time host Image SourceIp SourcePort DestinationIp DestinationPort Initiated
+| sort -_time

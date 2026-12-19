@@ -1,0 +1,54 @@
+Investigation 2: Encoded PowerShell Execution
+
+Environment: Windows 11 – surface-studio
+SIEM: Splunk Enterprise 10.6.2.5
+Log Source: Sysmon – Event ID 1 (Process Creation)
+MITRE ATT&CK: T1059.001 – PowerShell
+
+1. Objective
+
+Identify and investigate PowerShell processes launched with the -EncodedCommand parameter, which can be used to conceal command execution.
+
+2. Detection
+
+Searched Sysmon process-creation events in Splunk for command lines containing EncodedCommand.
+
+Observed Results: Three matching events were identified.
+
+Host: surface-studio
+
+Process: powershell.exe
+
+Execution parameter: -NoProfile -EncodedCommand
+
+Latest event included a Base64-encoded command.
+
+3. Analysis
+
+The latest event contained an encoded PowerShell command that executed a benign lab message:
+
+SOC Lab Test - Encoded PowerShell
+
+The command was intentionally generated for this investigation. The other two events also contained the -EncodedCommand parameter but did not display encoded content in the captured command lines.
+
+Encoded PowerShell execution can be used to obscure commands and warrants investigation. However, the presence of this parameter alone does not establish malicious activity.
+
+4. MITRE ATT&CK Mapping
+
+T1059.001 – PowerShell
+
+Adversaries may use PowerShell to execute commands and scripts. Encoded commands can make activity less immediately readable during log review.
+
+5. Conclusion
+
+Successfully identified three PowerShell process-creation events containing the -EncodedCommand parameter through Splunk.
+
+The controlled test confirmed that Sysmon captured the process command line and forwarded the events to Splunk.
+
+Disposition: Benign authorized lab activity. No malicious activity was established.
+
+6. Evidence
+
+Screenshot: 02-Encoded-PowerShell-Detection.png
+
+Detection query: 02-Encoded-PowerShell-Detection.txt

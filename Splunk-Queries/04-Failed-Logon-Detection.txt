@@ -1,0 +1,6 @@
+index=main EventCode=4625 earliest=-60m
+| rex field=_raw "Account For Which Logon Failed:[\s\S]*?Account Name:\s+(?<TargetUserName>[^\r\n]+)"
+| rex field=_raw "Logon Type:\s+(?<LogonType>\d+)"
+| rex field=_raw "Source Network Address:\s+(?<SourceIP>[^\r\n]+)"
+| stats count as FailedAttempts by host TargetUserName SourceIP LogonType
+| sort -FailedAttempts

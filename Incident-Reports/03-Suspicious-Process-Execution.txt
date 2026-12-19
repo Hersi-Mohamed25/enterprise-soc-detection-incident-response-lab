@@ -1,0 +1,72 @@
+INVESTIGATION 3: SUSPICIOUS PROCESS EXECUTION
+
+ENVIRONMENT: Windows 11 - surface-studio
+SIEM: Splunk Enterprise 10.6.2.5
+LOG SOURCE: Sysmon - Event ID 1 (Process Creation)
+MITRE ATT&CK: T1059 - Command and Scripting Interpreter
+
+----------------------------------------
+1. OBJECTIVE
+----------------------------------------
+
+Investigate process creation activity and identify
+parent-child process relationships using Sysmon
+telemetry collected in Splunk.
+
+----------------------------------------
+2. DETECTION
+----------------------------------------
+
+Two process-creation events were identified.
+
+Host: surface-studio
+
+Observed process chain:
+
+1. powershell.exe launched cmd.exe.
+2. cmd.exe launched whoami.exe.
+3. whoami.exe returned the current Windows account identity.
+
+----------------------------------------
+3. ANALYSIS
+----------------------------------------
+
+The events demonstrated a process execution chain
+originating from PowerShell.
+
+Sysmon Event ID 1 recorded both process creations,
+including their image paths, parent image paths,
+command lines, and timestamps.
+
+The activity was intentionally generated as part
+of this controlled SOC lab exercise.
+
+----------------------------------------
+4. MITRE ATT&CK MAPPING
+----------------------------------------
+
+T1059 - Command and Scripting Interpreter
+
+The activity involved PowerShell and Windows
+Command Prompt to execute a system command.
+
+----------------------------------------
+5. CONCLUSION
+----------------------------------------
+
+Successfully identified and reviewed a process
+execution chain using Sysmon and Splunk.
+
+The parent-child relationships were visible in
+the collected telemetry.
+
+DISPOSITION: Benign authorized lab activity.
+No malicious activity was established.
+
+----------------------------------------
+6. EVIDENCE
+----------------------------------------
+
+Screenshot: 03-Suspicious-Process-Execution.png
+
+Detection query: 03-Suspicious-Process-Execution.txt

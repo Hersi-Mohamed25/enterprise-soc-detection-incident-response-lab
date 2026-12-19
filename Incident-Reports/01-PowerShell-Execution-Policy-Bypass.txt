@@ -1,0 +1,44 @@
+INVESTIGATION 01: PowerShell Execution Policy Bypass
+
+Environment:
+Windows 11, Sysmon, Splunk Enterprise 10.6.2.5
+
+Detection Source:
+Sysmon Event ID 1 - Process Creation
+
+MITRE ATT&CK:
+T1059.001 - PowerShell
+
+Detection Logic:
+Identify PowerShell execution containing
+-ExecutionPolicy Bypass.
+
+Observed Command:
+powershell.exe -NoProfile -ExecutionPolicy Bypass
+-Command "Write-Output 'SOC Lab Test'"
+
+Host:
+surface-studio
+
+User:
+surface-studio\Hersi
+
+Results:
+2 standard PowerShell events.
+1 execution-policy-bypass event.
+
+Severity:
+Medium investigation priority.
+
+Analyst Assessment:
+The execution-policy-bypass flag warranted review.
+The command was intentionally executed as part of
+a controlled lab test and produced no malicious behavior.
+
+Disposition:
+Benign - Authorized lab activity.
+
+Conclusion:
+Successfully validated Sysmon process-creation
+telemetry collection, Splunk ingestion, SPL detection,
+and event classification.

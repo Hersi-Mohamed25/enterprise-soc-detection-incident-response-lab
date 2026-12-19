@@ -1,0 +1,71 @@
+Investigation 5: Network Connection Analysis
+
+Objective
+
+Analyze Sysmon Event ID 3 network connection records to identify processes communicating with external and internal destinations.
+
+Detection
+
+Queried Splunk for Sysmon Event ID 3 events over the previous 24 hours. Reviewed process names, source and destination IP addresses, destination ports, and connection initiation status.
+
+Findings
+
+Four network connection events were identified:
+
+1. Zoom.exe
+
+Source IP: 192.168.1.101
+
+Destination IP: 170.114.52.2
+
+Destination Port: 443
+
+Events: 1
+
+2. PowerShell.exe
+
+Source IP: 192.168.56.1
+
+Destination IP: 192.168.56.107
+
+Destination Port: 9997
+
+Events: 2
+
+3. OpenSSH (ssh.exe)
+
+Source IP: 192.168.56.1
+
+Destination IP: 192.168.56.107
+
+Destination Port: 22
+
+Events: 1
+
+Connection Status: All four events showed Initiated=true.
+
+Analysis
+
+Zoom.exe: Established an outbound connection to 170.114.52.2 over port 443. This is consistent with encrypted application communications, although the destination's legitimacy was not independently verified.
+
+PowerShell.exe: Generated two connections to the Ubuntu Splunk server at 192.168.56.107 over port 9997. This is consistent with the lab's Splunk receiving configuration.
+
+ssh.exe: Connected to the Ubuntu server over port 22, consistent with administrative SSH access to the lab VM.
+
+The internal connections originated from 192.168.56.1, the Windows host-side VirtualBox host-only adapter. The destination 192.168.56.107 is the Ubuntu Splunk server.
+
+No malicious activity was established by these records.
+
+MITRE ATT&CK Mapping
+
+T1049 – System Network Connections Discovery: Relevant to investigating and analyzing network connection information. This is an investigative reference, not evidence that adversarial discovery occurred.
+
+Conclusion
+
+Splunk successfully ingested and displayed Sysmon network connection telemetry. The investigation identified four connections involving Zoom, PowerShell, and OpenSSH. The internal connections were consistent with the configured SOC lab environment. The activity was classified as expected based on available evidence.
+
+Evidence
+
+Splunk search results: 05-Network-Connection-Analysis.png
+
+Detection query: 05-Network-Connection-Analysis.txt in the Splunk-Queries folder

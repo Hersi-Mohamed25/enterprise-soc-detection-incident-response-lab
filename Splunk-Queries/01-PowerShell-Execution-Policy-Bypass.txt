@@ -1,0 +1,5 @@
+index=main EventCode=1
+| search Image="*\\powershell.exe" OR Image="*\\pwsh.exe"
+| eval Detection=if(like(CommandLine,"%ExecutionPolicy Bypass%"),"Execution Policy Bypass","Standard PowerShell")
+| stats count values(CommandLine) as CommandLine by host Detection
+| sort -count
